@@ -31,7 +31,7 @@ Quatre domaines présentés en cartes :
 
 ### 🚀 Projets personnels
 
-- **[Panier+](https://anismouniym.github.io/panier-plus-apk/www/) :** application Android de déclaration de panier repas en borne tactile hors-ligne (Capacitor, code PIN, export CSV) — démo en ligne depuis la carte du projet.
+- **[Panier+](https://anismouniym.github.io/panier-plus-apk/) :** application Android de déclaration de panier repas en borne tactile hors-ligne (Capacitor, code PIN, export CSV) — démo en ligne depuis la carte du projet.
 - **Home Assistant auto-hébergé :** domotique à domicile, AdGuard Home et accès distant sécurisé via Tailscale.
 - **Boulder Dash :** version simplifiée du jeu, jouable dans le navigateur (dossier `Boulder Dash/`).
 - **Morpion & IA imbattable :** tic-tac-toe en Java contre une IA imbattable.
