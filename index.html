@@ -1,448 +1,431 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MOUNIYM Anis - Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anis Mouniym — Ingénieur Systèmes &amp; Réseaux</title>
+<meta name="description" content="Portfolio d'Anis Mouniym, ingénieur systèmes et réseaux à Dijon, diplômé de Polytech Dijon.">
+<link rel="shortcut icon" href="./media/favicon.png">
+<style>
+  :root{
+    --text:#17203a; --muted:#5a6480; --faint:#8a93ad;
+    --blue:#2563eb; --violet:#7c3aed;
+    --glass:rgba(255,255,255,.52);
+    --glass-strong:rgba(255,255,255,.68);
+    --glass-border:rgba(255,255,255,.75);
+    --shadow:0 24px 60px rgba(80,90,180,.16),inset 0 1px 0 rgba(255,255,255,.85);
+    --radius:30px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
+    color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:linear-gradient(160deg,#eef4ff 0%,#f6f0ff 38%,#fff1f5 68%,#eafaf3 100%);
+    background-attachment:fixed;min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 
-    <link rel="shortcut icon" href="./media/favicon.png">
-    <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="./assets/css/bootstrap.css">
-    <link rel="stylesheet" href="./assets/aos/aos.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
-     
+  /* ---------- Halos colorés en fond ---------- */
+  .blob{position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none;opacity:.75}
+  .blob-1{width:560px;height:560px;background:#9ec5ff;top:-180px;left:-140px;animation:drift 18s ease-in-out infinite alternate}
+  .blob-2{width:520px;height:520px;background:#d3b8ff;top:22%;right:-200px;animation:drift 22s ease-in-out infinite alternate-reverse}
+  .blob-3{width:460px;height:460px;background:#ffc2d9;bottom:-160px;left:16%;animation:drift 20s ease-in-out infinite alternate}
+  .blob-4{width:380px;height:380px;background:#a9ecd2;top:58%;left:-180px;animation:drift 24s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.12)}}
+
+  /* ---------- Verre ---------- */
+  .glass{
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(22px) saturate(170%);
+    backdrop-filter:blur(22px) saturate(170%);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    .glass{background:rgba(255,255,255,.88)}
+  }
+
+  /* ---------- Nav flottante ---------- */
+  header{position:fixed;top:18px;left:0;right:0;z-index:100;padding:0 18px}
+  nav{
+    max-width:860px;margin:0 auto;height:56px;padding:0 26px;border-radius:980px;
+    display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;
+  }
+  nav a{color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--text)}
+  .brand{font-weight:700;color:var(--text);font-size:15px;letter-spacing:-.01em}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-cta{
+    background:rgba(23,32,58,.9);color:#fff!important;padding:8px 18px;border-radius:980px;font-weight:600;
+  }
+  @media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:190px 0 70px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;padding:8px 18px;border-radius:980px;
+    font-size:14px;font-weight:600;color:var(--muted);
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+  .hero h1{
+    font-size:clamp(46px,8.5vw,88px);font-weight:700;letter-spacing:-.038em;line-height:1.05;margin-top:30px;
+  }
+  .gradient{
+    background:linear-gradient(92deg,#2563eb,#7c3aed 48%,#db2777);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    font-size:clamp(18px,2.6vw,22px);color:var(--muted);font-weight:500;letter-spacing:-.01em;
+    max-width:660px;margin:26px auto 0;
+  }
+  .pill-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .pill{
+    display:inline-block;padding:14px 30px;border-radius:980px;font-size:16px;font-weight:600;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .pill:hover{transform:translateY(-2px)}
+  .pill.solid{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;box-shadow:0 16px 36px rgba(90,80,220,.35)}
+  .pill.glass-pill{color:var(--text)}
+  .pill.glass-pill:hover{box-shadow:0 20px 44px rgba(80,90,180,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+
+  /* Carte profil */
+  .profile{
+    max-width:780px;margin:70px auto 0;padding:44px 40px;text-align:left;
+    display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;
+  }
+  @media(max-width:640px){.profile{grid-template-columns:1fr;text-align:center;justify-items:center;padding:38px 28px}}
+  .avatar{
+    width:128px;height:128px;border-radius:38px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-size:44px;font-weight:700;letter-spacing:-.03em;color:#fff;
+    background:linear-gradient(145deg,rgba(37,99,235,.9),rgba(124,58,237,.9) 55%,rgba(219,39,119,.85));
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:0 24px 50px rgba(100,80,220,.38),inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .profile h2{font-size:28px;font-weight:700;letter-spacing:-.02em}
+  .profile p{color:var(--muted);font-size:17px;margin-top:6px}
+  .profile .mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  @media(max-width:640px){.profile .mini{justify-content:center}}
+  .chip{
+    font-size:13px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:980px;
+    background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:780px;margin:18px auto 0}
+  @media(max-width:640px){.stats{grid-template-columns:1fr}}
+  .stat{padding:30px 20px;text-align:center}
+  .stat b{display:block;font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+  .stat span{color:var(--muted);font-size:15px;font-weight:500}
+
+  /* ---------- Sections ---------- */
+  section{padding:110px 0 10px}
+  .eyebrow{
+    font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);
+    text-align:center;
+  }
+  .headline{
+    font-size:clamp(34px,5.6vw,52px);font-weight:700;letter-spacing:-.03em;line-height:1.1;
+    text-align:center;max-width:760px;margin:16px auto 0;
+  }
+  .headline .muted{color:var(--faint)}
+  .intro{text-align:center;color:var(--muted);font-size:19px;font-weight:500;max-width:620px;margin:20px auto 0}
+
+  /* ---------- Cartes ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:56px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{padding:38px;transition:transform .35s cubic-bezier(.22,.61,.21,1),box-shadow .35s ease}
+  .card:hover{transform:translateY(-5px);box-shadow:0 34px 70px rgba(80,90,180,.22),inset 0 1px 0 rgba(255,255,255,.9)}
+  .card .icon{
+    width:52px;height:52px;border-radius:17px;display:flex;align-items:center;justify-content:center;
+    font-size:23px;margin-bottom:22px;color:#fff;
+    border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 14px 28px rgba(90,90,200,.28);
+  }
+  .i-blue{background:linear-gradient(145deg,#60a5fa,#2563eb)}
+  .i-violet{background:linear-gradient(145deg,#a78bfa,#7c3aed)}
+  .i-pink{background:linear-gradient(145deg,#f9a8d4,#db2777)}
+  .i-teal{background:linear-gradient(145deg,#5eead4,#0d9488)}
+  .card h3{font-size:23px;font-weight:700;letter-spacing:-.02em}
+  .card p{color:var(--muted);font-size:16.5px;margin-top:9px}
+  .card .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .card a.more{display:inline-block;margin-top:20px;font-weight:600;color:var(--blue);font-size:16px}
+  .card a.more::after{content:" ›"}
+  .card a.more:hover{text-decoration:underline}
+
+  /* ---------- Expérience ---------- */
+  .panel{margin-top:56px;padding:14px 44px}
+  @media(max-width:640px){.panel{padding:8px 26px}}
+  .job{
+    display:grid;grid-template-columns:190px 1fr;gap:34px;padding:38px 0;
+    border-bottom:1px solid rgba(23,32,58,.08);
+  }
+  .job:last-child{border-bottom:none}
+  @media(max-width:700px){.job{grid-template-columns:1fr;gap:8px}}
+  .job .period{color:var(--faint);font-size:15px;font-weight:600;padding-top:7px}
+  .job h3{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+  .job .place{color:var(--muted);font-size:17px;font-weight:600;margin-top:3px}
+  .job ul{list-style:none;margin-top:14px;color:var(--muted);font-size:16.5px}
+  .job li{padding:4px 0 4px 20px;position:relative}
+  .job li::before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--faint)}
+
+  /* ---------- Contact ---------- */
+  .contact{padding:130px 0 110px}
+  .contact-card{max-width:820px;margin:0 auto;padding:74px 44px;text-align:center}
+  @media(max-width:640px){.contact-card{padding:54px 28px}}
+  .contact-card h2{font-size:clamp(40px,7vw,64px);font-weight:700;letter-spacing:-.034em;line-height:1.06}
+  .contact-card p{color:var(--muted);font-size:19px;font-weight:500;max-width:520px;margin:22px auto 0}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+
+  footer{padding:0 0 44px;position:relative;z-index:1}
+  footer .inner{
+    max-width:1060px;margin:0 auto;padding:22px 30px;border-radius:24px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    color:var(--muted);font-size:13.5px;
+  }
+  footer a:hover{color:var(--text)}
+
+  /* ---------- Apparitions ---------- */
+  .reveal{opacity:0;transform:translateY(30px);
+          transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+  .reveal.visible{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .blob{animation:none} html{scroll-behavior:auto}
+  }
+</style>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-light fixed-top" id="navbar">
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a href="#" class="nav-link active">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#other-skills" class="nav-link">Skills</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#hobbies" class="nav-link">Hobbies</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#projects" class="nav-link">Projects</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="#contact" class="nav-link">Informations</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
 
+<div class="blob blob-1" aria-hidden="true"></div>
+<div class="blob blob-2" aria-hidden="true"></div>
+<div class="blob blob-3" aria-hidden="true"></div>
+<div class="blob blob-4" aria-hidden="true"></div>
 
-<!-------------------------------------------------Title and info------------------------------------------------------------------ -->
+<header>
+  <nav class="glass" aria-label="Navigation principale">
+    <a class="brand" href="#">Anis Mouniym</a>
+    <div class="nav-links">
+      <a href="#competences">Compétences</a>
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#formation">Formation</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
 
+<main>
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="badge glass reveal"><span class="dot"></span> Dijon · Bourgogne-Franche-Comté</span>
+      <h1 class="reveal">Systèmes &amp; réseaux,<br><span class="gradient">en toute simplicité.</span></h1>
+      <p class="sub reveal">Je suis Anis Mouniym, ingénieur diplômé de Polytech Dijon et
+      administrateur système à l'Université Bourgogne Europe.</p>
+      <div class="pill-row reveal">
+        <a class="pill solid" href="./media/CV_MOUNIYM_Anis.pdf" download>Télécharger mon CV</a>
+        <a class="pill glass glass-pill" href="#contact">Me contacter</a>
+      </div>
 
+      <div class="profile glass reveal">
+        <div class="avatar" aria-hidden="true">AM</div>
         <div>
-            <h1 class="aos-item" data-aos="zoom-in" 
-                                 data-aos-offset="120"
-                                 data-aos-delay="100"
-                                 data-aos-duration="1000"
-                                 data-aos-easing="ease"
-                                 data-aos-mirror="true"
-                                 data-aos-once="false"
-                                 data-aos-anchor-placement="top-center">Mouniym Anis</h1>
-            <div id="line"></div>
-            <h2 class="aos-item" data-aos="zoom-in"  
-                                 data-aos-offset="120"
-                                 data-aos-delay="100"
-                                 data-aos-duration="1000"
-                                 data-aos-easing="ease"
-                                 data-aos-mirror="true"
-                                 data-aos-once="true"
-                                 data-aos-anchor-placement="top-bottom">Student In CyberSecurity Engineering</h2>
-            <div class="container">
-                <div class="row presentation">
-                    <div class="col-6 col-md-3 infos" id="info">
-                        <h5><i class="fa fa-github"></i><br><a href="https://github.com/AnisMouniym" target="_blank">My Github</a></h5>
-                        <h5><i class="fa fa-phone"></i><br><a title="So call me baby !" href="tel:+33768864336"> 0768864336</a></h5>
-                        <h5><i class="fa fa-envelope"></i><br><a href="mailto:">mouniym.anis@gmail.com</a></h5>                      
-                    </div>
-                    <div class="d-none d-md-block col-md-6" id="typed">
-                        <p><span class="typed"></span></p>
-                    </div>
-                    <div class="col-6 col-md-3 photo">
-                        <img src="./media/logo-esirem.png" alt="photo" id="photo">
-                    </div>
-                </div>
-            </div>
-
-            <div class="button">
-                <a href="./media/CV_MOUNIYM_Anis.pdf" target="_blank">My resume</a>
-            </div>
+          <h2>Anis Mouniym</h2>
+          <p>Virtualisation, déploiement de parc, supervision et sécurité.
+          Une double expérience infrastructures et applications, avec le souci du détail.</p>
+          <div class="mini">
+            <span class="chip">Polytech Dijon · 2025</span>
+            <span class="chip">CCNA 1–4</span>
+            <span class="chip">TOEIC 925</span>
+          </div>
         </div>
+      </div>
 
-
-        <div class="arrow" id="arrow" hidden>
-            <a href="#">
-                <i class="fa fa-sort-up "></i>
-            </a>
-        </div>
-
-
-    </header>
-
-
-<!-- ---------------------------------------------langages------------------------------------------------------------------ -->
-
-
-<div class="aos-item" data-aos="fade-right" 
-                          data-aos-offset="0"
-                          data-aos-delay="0"
-                          data-aos-duration="500"
-                          data-aos-easing="ease"
-                          data-aos-mirror="true"
-                          data-aos-once="false"
-                          data-aos-anchor-placement="top-center" id="langages">
-    <h3>Languages and frameworks</h3>
-    <div>
-        <div class="bar"><img src="media/html.png" alt="html-icon">
-        HTML</div>
-        <div class="progress">
-            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" style="width: 50%; background-color: #ff8000">50%</div>
-        </div>
-
-        <div class="bar"><img src="media/css.png" alt="html-icon">
-        CSS</div>
-        <div class="progress">
-            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 60%; background-color: #0080ff">60%</div>
-        </div>
-
-        <div class="bar"><img src="media/js.png" alt="html-icon">
-        JAVASCRIPT</div>
-        <div class="progress">
-            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="width: 40%; background-color: #ecce48">40%</div>
-        </div>
-
-        <div class="bar"><img src="media/bootstrap.png" alt="html-icon">
-        BOOTSTRAP</div>
-        <div class="progress">
-            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" style="width: 10%; background-color: #5858fa">10%</div>
-        </div>
-        <div class="bar"><img src="media/react.png" alt="html-icon">
-        REACT</div>
-        <div class="progress">
-            <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100" style="width: 10%; background-color: #5ed3f3">10%</div>
-        </div>
+      <div class="stats">
+        <div class="stat glass reveal"><b>CCNA</b><span>Niveaux 1 à 4 validés</span></div>
+        <div class="stat glass reveal"><b>925</b><span>Score TOEIC sur 990</span></div>
+        <div class="stat glass reveal"><b>2025</b><span>Ingénieur Polytech Dijon</span></div>
+      </div>
     </div>
-</div>
+  </div>
 
+  <!-- ================= COMPÉTENCES ================= -->
+  <section id="competences">
+    <div class="wrap">
+      <p class="eyebrow reveal">Compétences</p>
+      <h2 class="headline reveal">L'essentiel, <span class="muted">sans le superflu.</span></h2>
 
-<!-- ---------------------------------------------Formations------------------------------------------------------------------ -->
-
-
-<div class="aos-item" data-aos="fade-left" 
-                          data-aos-offset="-10"
-                          data-aos-delay="0"
-                          data-aos-duration="500"
-                          data-aos-easing="ease"
-                          data-aos-mirror="true"
-                          data-aos-once="false"
-                          data-aos-anchor-placement="top-center" id="formations">
-    <h3>Formations</h3>
-    <div>
-        <div id="ESIREM">
-            <h4><i class="fa fa-university"></i>Polytech Dijon learning process</h4>
-            <div class="counter">
-                <div class="data">
-                    <div class="counter-value" data-count="">2</div>
-                    <span>Made Projects</span>
-                </div>
-            </div>
-        </div>
+      <div class="grid">
+        <article class="card glass reveal">
+          <div class="icon i-blue" aria-hidden="true">▦</div>
+          <h3>Systèmes &amp; virtualisation</h3>
+          <p>Windows Server, Active Directory, GPO et virtualisation d'infrastructure au quotidien.</p>
+          <div class="tags"><span class="chip">VMware vCenter</span><span class="chip">AD / GPO</span><span class="chip">PowerShell</span></div>
+        </article>
+        <article class="card glass reveal">
+          <div class="icon i-violet" aria-hidden="true">⬡</div>
+          <h3>Réseaux &amp; sécurité</h3>
+          <p>Architecture réseau, VLAN, pare-feu, supervision et détection d'événements de sécurité.</p>
+          <div class="tags"><span class="chip">Cisco CCNA</span><span class="chip">Zabbix</span><span class="chip">Wazuh</span><span class="chip">VPN</span></div>
+        </article>
+        <article class="card glass reveal">
+          <div class="icon i-pink" aria-hidden="true">⚙</div>
+          <h3>Déploiement &amp; support</h3>
+          <p>Gestion de parc multi-OS, clients légers et support utilisateurs.</p>
+          <div class="tags"><span class="chip">MDT / WDS</span><span class="chip">WAPT</span><span class="chip">Jamf</span><span class="chip">Dell Wyse</span><span class="chip">GLPI</span></div>
+        </article>
+        <article class="card glass reveal">
+          <div class="icon i-teal" aria-hidden="true">&lt;/&gt;</div>
+          <h3>Développement &amp; outils</h3>
+          <p>Automatisation, applications métier et gestion d'ERP en environnement industriel.</p>
+          <div class="tags"><span class="chip">Python</span><span class="chip">C++ / Java</span><span class="chip">JavaScript</span><span class="chip">Sage X3</span></div>
+        </article>
+      </div>
     </div>
-    <div>
-        <div id="ESIREM">
-            <h4><i class="fa fa-university"></i>Cisco CCNA Certifications</h4>
-            <div class="counter">
-                <div class="data">
-                    <div class="counter-value" id="level">Level 1</div>
-                    <span>Passsed</span>
-                </div>
-                <div class="data">
-                    <div class="counter-value" id="level">Level 2</div>
-                    <span>Passsed</span>
-                </div>
-                <div class="data">
-                    <div class="counter-value" data-count="">Level 3</div>
-                    <span>Passed</span>
-                </div>
-                <div class="data">
-                    <div class="counter-value" data-count="">Level 4</div>
-                    <span>Passed</span>
-                </div>
-            </div>
-        </div>
+  </section>
+
+  <!-- ================= EXPÉRIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow reveal">Expérience</p>
+      <h2 class="headline reveal">Un parcours, <span class="muted">trois environnements.</span></h2>
+
+      <div class="panel glass reveal">
+        <article class="job">
+          <p class="period">2026 — aujourd'hui</p>
+          <div>
+            <h3>Administrateur système</h3>
+            <p class="place">Université Bourgogne Europe · Dijon</p>
+            <ul>
+              <li>Virtualisation VMware vCenter, GPO, serveur d'impression</li>
+              <li>Déploiement du parc : MDT, WAPT, Jamf, Dell Wyse</li>
+              <li>Supervision et sécurité Wazuh, support GLPI</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="period">2025</p>
+          <div>
+            <h3>IT Applications, puis mission PMO</h3>
+            <p class="place">SOCLA, groupe Watts Water · Virey-le-Grand</p>
+            <ul>
+              <li>Migration d'ERP AS400 vers Sage X3, utilisateurs X3 et WMS</li>
+              <li>Projets internationaux, support Mantis, GLPI et ServiceNow</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <p class="period">2024</p>
+          <div>
+            <h3>IT Infrastructure &amp; Réseaux</h3>
+            <p class="place">Ecofrost · Péruwelz, Belgique</p>
+            <ul>
+              <li>VLAN, pare-feu, monitoring Zabbix</li>
+              <li>Active Directory et GPO</li>
+            </ul>
+          </div>
+        </article>
+      </div>
     </div>
-    <div>
-        <div id="autodidacte">
-            <h4><i class="fa fa-university"></i>Self-taught coding</h4>
-            <div class="counter">
-                <div class="data">
-                    <div class="counter-value" data-count="">40</div>
-                    <span>Hours of code</span>
-                </div>
-                <div class="data">
-                    <div class="counter-value" data-count="">1</div>
-                    <span>Made Projects </span>
-                </div>
-            </div>
-        </div>
+  </section>
+
+  <!-- ================= PROJETS ================= -->
+  <section id="projets">
+    <div class="wrap">
+      <p class="eyebrow reveal">Projets personnels</p>
+      <h2 class="headline reveal">Conçu chez moi, <span class="muted">pensé comme en production.</span></h2>
+
+      <div class="grid">
+        <article class="card glass reveal">
+          <div class="icon i-blue" aria-hidden="true">⌂</div>
+          <h3>Home Assistant auto-hébergé</h3>
+          <p>Domotique complète à domicile : Apple Home, éclairage connecté, AdGuard Home
+          et accès distant sécurisé via Tailscale.</p>
+          <div class="tags"><span class="chip">Home Assistant</span><span class="chip">Tailscale</span><span class="chip">AdGuard</span></div>
+        </article>
+        <article class="card glass reveal">
+          <div class="icon i-violet" aria-hidden="true">▤</div>
+          <h3>PANIERPLUS</h3>
+          <p>Application web mobile de déclaration de consommations en entreprise,
+          sur Google Apps Script et Sheets, authentification par code PIN.</p>
+          <div class="tags"><span class="chip">Apps Script</span><span class="chip">Sheets</span><span class="chip">Web app</span></div>
+        </article>
+        <article class="card glass reveal">
+          <div class="icon i-pink" aria-hidden="true">▶</div>
+          <h3>Boulder Dash</h3>
+          <p>Version simplifiée du jeu culte, en HTML, CSS et JavaScript.</p>
+          <a class="more" href="./Boulder Dash/index.html">Jouer</a>
+        </article>
+        <article class="card glass reveal">
+          <div class="icon i-teal" aria-hidden="true">✕</div>
+          <h3>Morpion &amp; IA imbattable</h3>
+          <p>Tic-tac-toe contre une IA imbattable, développé en Java.</p>
+          <a class="more" href="https://github.com/AnisMouniym/Projet_Java" target="_blank" rel="noopener">Voir sur GitHub</a>
+        </article>
+      </div>
     </div>
-    <div>
-        <div id="openc">
-            <h4><i class="fa fa-university"></i>OpenClassroom</h4>
-            <div class="counter">
-                <div class="data">
-                    <div class="counter-value" data-count="">40</div>
-                    <span>Hours of code</span>
-                </div>
-                <div class="data">
-                    <div class="counter-value" data-count="">5</div>
-                    <span>Finished courses</span>
-                </div>
-            </div>
-        </div>
+  </section>
+
+  <!-- ================= FORMATION ================= -->
+  <section id="formation">
+    <div class="wrap">
+      <p class="eyebrow reveal">Formation</p>
+      <h2 class="headline reveal">Polytech Dijon, <span class="muted">Sécurité et Qualité des Réseaux.</span></h2>
+
+      <div class="grid">
+        <article class="card glass reveal">
+          <h3>Ingénieur diplômé · 2021 – 2025</h3>
+          <p>Informatique / Électronique, option Sécurité et Qualité des Réseaux.
+          Président du Gala Polytech Dijon, responsable événements du BDE,
+          présentateur du talk-show EPICAST.</p>
+          <div class="tags"><span class="chip">Bac STI2D mention Très Bien</span><span class="chip">Permis B</span></div>
+        </article>
+        <article class="card glass reveal">
+          <h3>En dehors du travail</h3>
+          <p>Basket-ball en club à Chevigny, deux équipes seniors.
+          Musique — trombone, basse, piano, batterie — et DJ en soirée.</p>
+          <div class="tags"><span class="chip">Basket</span><span class="chip">Musique</span><span class="chip">DJ</span></div>
+        </article>
+      </div>
     </div>
-</div>
+  </section>
 
-
-<!-- ---------------------------------------------Ohter Skills------------------------------------------------------------------ -->
-
-
-<div id="other-skills">
-    <h3>other skills</h3>
-    <div class="cloud">
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="5600"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:red;margin-left:-10%;">CyberSecurity</span>
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="contact-card glass reveal">
+        <h2>Travaillons<br><span class="gradient">ensemble.</span></h2>
+        <p>Une opportunité, une question, ou simplement envie d'échanger
+        sur les systèmes et réseaux ? Je réponds vite.</p>
+        <div class="contact-links">
+          <a class="pill solid" href="mailto:mouniym.anis@gmail.com">mouniym.anis@gmail.com</a>
+          <a class="pill glass glass-pill" href="https://www.linkedin.com/in/anis-mouniym-959183189/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="pill glass glass-pill" href="https://github.com/AnisMouniym" target="_blank" rel="noopener">GitHub</a>
         </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="9700"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:indigo;margin-left:70%;">Canva</span>
-        </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="8000"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:maroon;margin-left:-40%;">CCNA</span>
-        </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="7750"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:orange;margin-left:35%;">C++</span>
-        </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="7600"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:pink;margin-left:0%;">Java</span>
-        </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="1500"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:turquoise;margin-left:-80%;">Python</span>
-        </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                            data-aos-offset="-400"
-                            data-aos-delay="100"
-                            data-aos-duration="2000"
-                            data-aos-easing="ease"
-                            data-aos-mirror="true"
-                            data-aos-once="false"
-                            data-aos-anchor-placement="top-center">
-            <span style="color:sandybrown;margin-left:55%;">italian</span>
-        </div>
-
-        <div class="aos-item" data-aos="fade-zoom-in" 
-                              data-aos-offset="-400"
-                              data-aos-delay="400"
-                              data-aos-duration="8900"
-                              data-aos-easing="ease"
-                              data-aos-mirror="true"
-                              data-aos-once="false"
-                              data-aos-anchor-placement="top-center">
-            <span style="color:yellow;margin-left:-25%;">databases</span>
-        </div>
+      </div>
     </div>
-</div>
+  </section>
+</main>
 
+<footer>
+  <div class="inner glass">
+    <span>© <span id="year"></span> Anis Mouniym — Dijon</span>
+    <span>
+      <a href="https://github.com/AnisMouniym" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.linkedin.com/in/anis-mouniym-959183189/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="mailto:mouniym.anis@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
 
-<!-- ---------------------------------------------Hobbies------------------------------------------------------------------ -->
-
-
-<div id="hobbies">
-    <h3>hobbies</h3>
-    <div class="pictures">
-        <div class="flip-box">
-            <div class="flip-box-inner">
-                <div class="flip-box-front">
-                    <img src="./media/steph_curry.jpg" alt="steph_curry">
-                </div>
-                <div class="flip-box-back" style="background-color: maroon">
-                    <div>
-                        <p>Basketball</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="flip-box">
-            <div class="flip-box-inner">
-                <div class="flip-box-front">
-                    <img src="./media/mahomes.jpg" alt="mahomes">
-                </div>
-                <div class="flip-box-back" style="background-color: tomato" id="foot-us">
-                    <div>
-                        <p>American football </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="flip-box">
-            <div class="flip-box-inner">
-                <div class="flip-box-front">
-                    <img src="./media/musique.jpg" alt="musique">
-                </div>
-                <div class="flip-box-back" style="background-color: blueviolet">
-                    <div>
-                        <p>Music</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="flip-box">
-            <div class="flip-box-inner">
-                <div class="flip-box-front">
-                    <img src="./media/sciences.jpg" alt="science">
-                </div>
-                <div class="flip-box-back" style="background-color: #0c1b47">
-                    <div>
-                        <p>Sciences</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-<!-- ---------------------------------------------Projects------------------------------------------------------------------ -->
-
-
-<div id="projects">
-    <h3>Projects</h3>
-    <div id="boulder">
-        <a href="./Boulder Dash/index.html" title="Boulder Dash project" target="_blank"><img src="media/logo.png" alt="Boulder Dash" id="logo-boulder" ></a>
-        <p>This project is a simplified version of the game Boulder Dash made in HTML, CSS and Javascript. <br> (Click on the image to access the game)</p><a href="https://github.com/AnisMouniym/Projet-Boulder_Dash#readme" title="Lien du répertoire Github" target="_blank" class="plus">More info</a>
-    </div>
-    <div id="morpion">
-        <a href="https://github.com/AnisMouniym/Projet_Java" title="Tictactoe project made in Java" target="_blank"><img src="/media/Morpion.ico" alt="Morpion" id="logo-morpion"></a>
-        <p>This project is a tic-tac-toe with an unbeatable AI.<br> (Click on the image to download the .exe file)</p><a href="https://github.com/AnisMouniym/Projet_Java#readme" title="Lien du répertoire Github" target="_blank" class="plus">More info</a>
-    </div>
-    <div id="tictactoe" hidden>
-        <a href="/tictactoe.html" title="Tictactoe project made in React"><img src="/media/Morpion.ico" alt="Morpion" id="logo-morpion"></a>
-        <p>This project is a tic-tac-toe withount AI but you can play with your friends.<br> (Click on the image to play)</p><a href="https://github.com/AnisMouniym/Projet_Java#readme" title="Lien du répertoire Github" target="_blank" class="plus">More info</a>
-    </div>
-</div>
-
-
-<!-- ---------------------------------------------footer------------------------------------------------------------------ -->
-
-
-    <footer id="footer">
-            <p id="contact">Contact me</p>
-            <div class="footer-icons">
-                <div>
-                    <a href="https://www.linkedin.com/in/anis-mouniym-959183189/" target="_blank" class="network">
-                        <i class="fa fa-linkedin"></i>
-                    </a>
-                </div>
-                <div>
-                    <a href="https://github.com/AnisMouniym" target="_blank" title="Yes again" class="network">
-                        <i class="fa fa-github"></i>
-                    </a>
-                </div>
-            </div>
-
-
-            <div class="form-container" hidden>
-                <form id="reused_form">
-                  <div>
-                      <input id="name" type="text" name="name" placeholder="Nom" required="" class="validate">
-                    </div>
-                    <div>
-                        <input id="email" type="email" name="email" placeholder="E-mail" required="" class="validate">
-                  </div>
-                  <div>
-                    <textarea id="message" name="message" placeholder="Ici votre message..." class="validate"></textarea>
-                </div>
-                  <div>
-                    <button class="form-button" type="submit">Envoyer</button>
-                </div>
-                </form>
-                
-                <div id="error_message" style="width:100%; height:100%; display:none; ">
-                    <h4>Une erreur s'est produite, veuillez rééssayer</h4> 
-                </div>
-                <div id="success_message" style="width:100%; height:100%; display:none; ">
-                    <h4>Message envoyé !</h4>
-                </div>
-              </div>
-
-
-              
-              <p id="end">- by Anis Mouniym © 2022 -</p>
-    </footer>
-
-    <script src="./assests/js/jquery.min.js" type="text/javascript"></script>
-    <script src="./assets/js/typed.min.js" type="text/javascript"></script>
-    <script src="./assets/aos/aos.js" type="text/javascript"></script>
-    <script src="./assets/js/script.js" type="text/javascript"></script>
-
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
-
